@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Slow order page</title>
+<style>body{font-family:sans-serif;text-align:center;padding-top:80px}button{font-size:20px;padding:12px 24px}p{font-size:24px}</style></head>
+<body>
+<h1>Slow Shop</h1>
+<button>Place order</button>
+<p id="status"></p>
+<script>
+  // Like a real server, the reply takes a different time on every run: 1 to 3 seconds.
+  document.querySelector('button').onclick = () => {
+    document.getElementById('status').textContent = 'Processing...';
+    setTimeout(() => { document.getElementById('status').textContent = 'Order confirmed'; }, 1000 + Math.random() * 2000);
+  };
+</script>
+</body>
+</html>
